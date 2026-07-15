@@ -47,6 +47,9 @@ hooks のうち、公開しても差し支えない部分だけを選んでま�
 
 ## Cursorでの導入手順
 
+**全自動セットアップ**: エージェントに `SETUP.md` を読ませて実行させる（実体は
+`bash setup.sh`）。以下は手動で導入する場合の手順。
+
 1. `git clone` する
 2. `skills/` を `~/.agents/skills/`（ユーザー全体に適用したい場合）または対象プロジェクトの
    `.agents/skills/`（プロジェクト限定にしたい場合）へ symlink する
@@ -91,6 +94,8 @@ MITライセンス（`LICENSE` 参照）。同梱スキルのうち13個は
   使う場合は `npx skills add yetone/kill-ai-slop` で本家から導入する
 - `japanese-tech-writing` / `cognitive-rhythm-writing` — 鹿野桂一郎氏
   （k16shikano）の公開Gistを出典とする翻案のため、許諾が確認できるまで非同梱
+
+これら3スキルは `setup.sh` が出典元から自動取得してローカル構築する（`SETUP.md` 参照）。
 
 ## 環境依存の注記
 
