@@ -9,13 +9,14 @@ hooks のうち、公開しても差し支えない部分だけを選んでま�
 
 ## 収録物一覧
 
-### skills/（18個）
+### skills/（19個）
 
 | スキル | 何をするか |
 |---|---|
 | `grilling` | 計画・決定・アイデアを容赦なく問い詰めて鍛える（モデル起動） |
 | `grill-me` | 計画・設計を鍛えるための容赦ない面談（手動起動） |
 | `grill-with-docs` | `grill-me` と同様の面談に加え、ADRと用語集を並行して作成する |
+| `batch-grill-me` | 前提が解決済みの質問（フロンティア）を毎ラウンド一括で問う `grill-me` の変種 |
 | `tdd` | テスト駆動開発（Red-Green-Refactor）で機能実装・バグ修正を進める |
 | `diagnosing-bugs` | 難しいバグやパフォーマンス劣化を切り分ける診断ループ |
 | `codebase-design` | 深いモジュール設計のための共通語彙（インターフェース設計・境界の置き方） |
@@ -40,7 +41,7 @@ hooks のうち、公開しても差し支えない部分だけを選んでま�
   `deep-reasoner.md`（設計・原因究明担当）
 - `commands/` — スラッシュコマンド1本: `lesson.md`（lessons.md の棚卸し）
 - `output-styles/` — 出力スタイル1本: `sonnet-boost.md`
-- `hooks/` — hooks用スクリプト6本。役割と配線方法は `hooks/README.md` 参照
+- `hooks/` — hooks用スクリプト7本。役割と配線方法は `hooks/README.md` 参照
 - `CLAUDE.md` / `AGENTS.md` — ルート直下のルール束ね（後述）
 - `RTK.md` — RTK (Rust Token Killer) というBashコマンド圧縮CLIの使い方リファレンス
 - `UPSTREAM-mattpocock-skills.md` — 同梱スキルのうちmattpocock/skills由来のものの取り込み経緯
@@ -80,7 +81,7 @@ Cursorは `AGENTS.md` は読むが `CLAUDE.md` は読まないため、ツール
 
 ## 出典・ライセンス
 
-MITライセンス（`LICENSE` 参照）。同梱スキルのうち13個は
+MITライセンス（`LICENSE` 参照）。同梱スキルのうち14個は
 [mattpocock/skills](https://github.com/mattpocock/skills)（MIT）からの移入。
 取り込み経緯・ローカル変更点・同梱しなかったものは `UPSTREAM-mattpocock-skills.md`
 を参照。`takt` スキルの中身（pieces/personas/knowledge等）は

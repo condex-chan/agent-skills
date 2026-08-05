@@ -12,4 +12,6 @@ description: General workflow rules applied to all tasks
 6. ファイル操作はReadツール優先：head/tail/cat/echoは使わない。Read(ファイル確認)・Edit(編集)・Write(新規作成)を使う
 7. コード探索はgraphツール優先：グラフが構築済みで対象言語をカバーするプロジェクトでは、Grepより先にsemantic_search_nodes/query_graphを試す（CLAUDE.md参照）。markdown主体・未対応言語のリポジトリでは通常のGrep/Glob/Readでよい
 8. Bashコマンドは単純な形で：`cd X && ...`・パイプ・ヒアドキュメントを含む複合コマンドは承認判定で多重操作扱いされ止まりやすい。独立したステップは別々のコマンドに分割し、`cd` の代わりに絶対パスや `git -C` を使う（2026-07-11 夜間自己学習の提案から昇格）
-9. Edit前に必ずRead：Editツールで対象ファイルを編集する前に、そのセッション内でまだReadしていなければ必ず先にReadする。会話やコンテキストで内容を把握したつもりでも省略しない（MEMORY.md等の自動記憶ファイルで特に多発。2026-07-12 夜間自己学習の提案から昇格）
+9. Edit/Write前に必ずRead：**Edit・Write のどちらでも**、既存ファイルへ書き込む前にそのセッション内でまだReadしていなければ必ず先にReadする。Writeは新規作成用と思いがちだが、既存ファイルが対象なら同じガードで弾かれる（`/tmp`配下の作業ファイルなど「使い捨てだから」と省略しがちな対象で再発）。会話やコンテキストで内容を把握したつもりでも省略しない（MEMORY.md等の自動記憶ファイルで特に多発。2026-07-12 夜間自己学習の提案から昇格、2026-08-02 にWriteへ適用範囲を拡張）
+10. findの複合述語はrtkを迂回：`-not`/`-exec`/`-o` 等の複合述語を含む find は rtk のfindラッパーが非対応で必ず失敗する。複合述語が必要な時は最初から `rtk proxy find ...` で素のfindを使う（RTK.md参照。2026-07-16 lessons累計4件から昇格）
+11. grepの正規表現はripgrep流で書く：rtk の grep は ripgrep に委譲されるため、GNU grep(BRE)流の記法（`\|` でOR、`(` や `{` をエスケープなしでリテラル使用）は「unclosed group」「repetition quantifier expects a valid decimal」等の構文エラーになる。ORは素の `|` を使い、リテラルの括弧・波括弧は `\(` `\)` `\{` `\}` とエスケープする（RTK.md参照。2026-07-29 lessons累計3件から昇格）

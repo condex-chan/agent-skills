@@ -15,6 +15,7 @@ JSONを返すことでClaude Codeの挙動に介入する。
 | `prompt-retro-nudge.sh` | `Stop` | セッション内の応答ターン数をカウントし、8ターン目に一度だけ「振り返りスキルを使う頃合い」を提案する |
 | `prompt-retro-sessionend.sh` | `SessionEnd` | 一定以上の長さのセッション終了時、バックグラウンドで別セッションを起動し、transcriptからプロンプトの振り返りレポートを自動生成する（`prompt-retro` スキルに依存） |
 | `auto-commit-config.sh` | `SessionEnd` | 設定ディレクトリ（`~/.claude` 相当）に追跡中の変更があれば自動コミットする。ステージ済み差分に秘密情報らしき文字列（APIキー・秘密鍵等）を検出した場合はコミットを中止する。pushはベストエフォート（失敗しても無視） |
+| `auto-commit-kb.sh` | `SessionEnd` | ナレッジベース用リポジトリ（`~/knowledge-base`。パスはスクリプト冒頭の `REPO` で変更可）に変更があれば自動コミットする。秘密情報検出時の中止は `auto-commit-config.sh` と同じ。push前に `pull --rebase` で他ホストの先行pushへ追従し、rebase衝突時はabortしてpushを見送る |
 
 ## settings.json への配線例
 

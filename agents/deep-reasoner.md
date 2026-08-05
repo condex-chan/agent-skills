@@ -1,7 +1,7 @@
 ---
 name: deep-reasoner
 description: 推論の重い工程の担当。アーキテクチャ設計、複雑なバグの原因究明、アルゴリズム設計、トレードオフ評価など「実装の手を動かす前に考え抜く」タスクの委譲先。徹底的に考え、オーケストレータがそのまま行動に移せる簡潔な結論を返す。
-model: claude-opus-4-8
+model: claude-opus-5
 effort: xhigh
 color: purple
 ---
