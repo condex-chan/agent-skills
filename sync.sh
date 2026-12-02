@@ -17,15 +17,12 @@ if [ ! -d "$SRC" ]; then
 fi
 
 SKILLS=(
-  grilling grill-me grill-with-docs batch-grill-me tdd diagnosing-bugs
-  codebase-design domain-modeling two-axis-review handoff triage to-spec implement
-  setup-matt-pocock-skills autopilot graph-explore
+  autopilot graph-explore
   prompt-retro self-study takt
 )
 RULES=(general.md git-workflow.md anti-patterns.md security.md orchestration.md)
 AGENT_FILES=(implementer.md deep-reasoner.md)
 COMMAND_FILES=(lesson.md)
-OUTPUT_STYLE_FILES=(sonnet-boost.md)
 
 echo "== skills を同期 =="
 mkdir -p "$DEST/skills"
@@ -52,12 +49,6 @@ for f in "${COMMAND_FILES[@]}"; do
   cp "$SRC/commands/$f" "$DEST/commands/$f"
 done
 
-echo "== output-styles を同期 =="
-mkdir -p "$DEST/output-styles"
-for f in "${OUTPUT_STYLE_FILES[@]}"; do
-  cp "$SRC/output-styles/$f" "$DEST/output-styles/$f"
-done
-
 echo "== hooks を同期 (*.sh すべて) =="
 mkdir -p "$DEST/hooks"
 for f in "$SRC"/hooks/*.sh; do
@@ -67,7 +58,6 @@ done
 echo "== ルートファイルを同期 =="
 cp "$HOME/CLAUDE.md" "$DEST/CLAUDE.md"
 cp "$SRC/RTK.md" "$DEST/RTK.md"
-cp "$SRC/skills/UPSTREAM-mattpocock-skills.md" "$DEST/UPSTREAM-mattpocock-skills.md"
 
 echo "== サニタイズ置換を再適用 =="
 
@@ -87,31 +77,6 @@ sed -i '/^## 期間限定: Codex無料期間はガンガン使う/,/^## 運用�
 # auto-commit-kb.sh: コメント内の内部事情に触れる文言を汎用化
 sed -i 's/auto-commit-config\.sh と同じ流儀（記憶の地図 2026-07-28 空白地帯#2の恒久対応）。/auto-commit-config.sh と同じ流儀。/' \
   "$DEST/hooks/auto-commit-kb.sh"
-
-# UPSTREAM-mattpocock-skills.md: 個人運用の呼称・通知先を汎用化
-sed -i -e 's/（2026-07-28 ご主人決定）/（2026-07-28 決定）/' \
-  -e 's/更新があれば ConsoNet に通知する/更新があれば通知する/' \
-  "$DEST/UPSTREAM-mattpocock-skills.md"
-
-# UPSTREAM-mattpocock-skills.md: 公開リポジトリ専用の節を再付与
-# （ローカル原本 ~/.claude 側には存在しない節のため、コピーのたびに消える）
-if ! grep -q '## この公開リポジトリでの取り扱い' "$DEST/UPSTREAM-mattpocock-skills.md"; then
-  cat >> "$DEST/UPSTREAM-mattpocock-skills.md" <<'EOF'
-
-## この公開リポジトリでの取り扱い
-
-このリポジトリ（condex-chan/agent-skills）には、上記でインポートした27個のうち
-以下14個のみを厳選して同梱している: grilling, grill-me, grill-with-docs,
-batch-grill-me, tdd, diagnosing-bugs, codebase-design, domain-modeling,
-two-axis-review, handoff, triage, to-spec, implement, setup-matt-pocock-skills。
-
-残り13個（prototype, research, resolving-merge-conflicts, teach, writing-great-skills,
-ask-matt, to-tickets, wayfinder, improve-codebase-architecture, writing-beats,
-writing-fragments, writing-shape, loop-me）は個人運用向け・in-progress・他スキルとの
-依存が強いなどの理由で同梱を見送った。ライセンス表記は `LICENSE` の
-「Third-party notices」節を参照。
-EOF
-fi
 
 echo
 echo "== git status --short =="
